@@ -1,0 +1,12 @@
+{
+  "name": "crispstats",
+  "owner": { "name": "CrispStats", "email": "support@crispstats.com" },
+  "metadata": { "description": "The CrispStats plugin for Cursor and Grok Bot" },
+  "plugins": [
+    {
+      "name": "crispstats",
+      "source": "./",
+      "description": "Install CrispStats web analytics, track conversions and revenue, and ask about your traffic."
+    }
+  ]
+}

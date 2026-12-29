@@ -1,0 +1,16 @@
+{
+  "name": "crispstats",
+  "displayName": "CrispStats",
+  "version": "1.0.0",
+  "description": "Add privacy-first web analytics to your app and ask about it: install the script, track signups and purchases, link payments to traffic sources, and find out why tracking is not working.",
+  "author": { "name": "CrispStats", "email": "support@crispstats.com", "url": "https://crispstats.com" },
+  "homepage": "https://crispstats.com/features/mcp?utm_source=claude&utm_medium=marketplace&utm_campaign=mp-claude",
+  "repository": "https://github.com/CrispStats/crispstats-plugin",
+  "license": "MIT",
+  "keywords": ["web analytics", "website traffic", "conversion tracking", "revenue attribution", "funnels", "privacy", "nextjs", "stripe"],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://docs.crispstats.com/ai/connect-ai-assistants",
+  "supportUrl": "https://crispstats.com/contact",
+  "privacyPolicyUrl": "https://crispstats.com/legal/privacy",
+  "termsOfServiceUrl": "https://crispstats.com/legal/terms"
+}

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "crispstats": {
+      "type": "http",
+      "url": "https://crispstats.com/api/mcp",
+      "headers": { "X-CrispStats-Client": "claude-plugin" }
+    }
+  }
+}

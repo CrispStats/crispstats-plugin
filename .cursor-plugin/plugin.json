@@ -1,0 +1,22 @@
+{
+  "name": "crispstats",
+  "displayName": "CrispStats",
+  "version": "1.0.0",
+  "description": "Add privacy-first web analytics to your app and ask about it: install the script, track signups and purchases, link payments to traffic sources, and find out why tracking is not working.",
+  "author": { "name": "CrispStats", "email": "support@crispstats.com" },
+  "publisher": "CrispStats",
+  "homepage": "https://crispstats.com/features/mcp?utm_source=grok_cursor&utm_medium=marketplace&utm_campaign=mp-grok_cursor",
+  "repository": "https://github.com/CrispStats/crispstats-plugin",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": ["crispstats", "web analytics", "website traffic", "conversion tracking", "revenue attribution", "funnels", "web vitals", "privacy", "nextjs", "stripe", "mcp"],
+  "category": "integrations",
+  "tags": ["analytics", "web analytics", "mcp"],
+  "skills": "./skills/",
+  "mcpServers": {
+    "crispstats": {
+      "url": "https://crispstats.com/api/mcp",
+      "headers": { "X-CrispStats-Client": "cursor-plugin" }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "crispstats",
+  "description": "The CrispStats plugin for Claude Code",
+  "owner": { "name": "CrispStats", "email": "support@crispstats.com" },
+  "plugins": [
+    {
+      "name": "crispstats",
+      "source": "./",
+      "description": "Install CrispStats web analytics, track conversions and revenue, and ask about your traffic."
+    }
+  ]
+}
