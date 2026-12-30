@@ -49,7 +49,7 @@ To look around without an account, connect to `https://crispstats.com/api/mcp?de
 ## Data and permissions
 
 - The plugin holds text, our logo and one connector address. It has no hooks, no scripts and no local server.
-- The connector, https://crispstats.com/api/mcp, receives what the assistant asks it: site ids, date ranges, filters, the settings you want to change, and the names of the framework, host and payment provider in your project. It does not receive your source code.
+- The connector, https://crispstats.com/api/mcp, receives what the assistant asks it: site ids, date ranges, filters, the settings you want to change, and the names of the framework, host and payment provider in your project. If you ask it to invite a teammate or record a payment, it also receives what that needs, such as an email address. It does not receive your source code.
 - Requests from the plugin carry a fixed label, `claude-plugin` or `cursor-plugin`. It names the plugin and says nothing about you.
 - When you sign in, you choose Read only or Read and write. Read and write covers everything your role allows in CrispStats, including deleting sites and managing people. The skills tell the assistant to show you each change first and to save it only after you agree.
 - The assistant edits files in your project to add the tracking code. Review the changes before you deploy.

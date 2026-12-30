@@ -19,4 +19,4 @@ What the user says comes before these steps.
 6. Do not send a payment as an event when a payment provider is or will be connected. Use the set-up-revenue-attribution skill.
 7. `window.crispstats?.identify(user.id)` ties visits to an account. Add it only if the user wants it, and say that the data then becomes personal data under GDPR.
 8. Show an event as a conversion with `create_goal`, and a sequence of steps with `create_funnel`. The match for an event is `{ "kind": "event", "event": "signup" }`, for a page `{ "kind": "page", "pathPattern": "/welcome" }`. Look at `list_goals` or `list_funnels` first: names are unique on a site. Call without `confirm`, show the preview, and create it after the user agrees. If the connection may only read, ask the user to connect again and choose Read and write.
-9. Verify. Locally, with `data-debug` on the tag, the console names each event it would send. After the deploy, do the action once on the live site and call `list_events`.
+9. Verify. Locally, with `data-debug` on the tag, the console names each event it would send. After the deploy, ask the user to do the action once on the live site, then call `list_events`.

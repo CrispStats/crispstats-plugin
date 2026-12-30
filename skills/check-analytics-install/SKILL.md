@@ -5,7 +5,7 @@ description: Find out why CrispStats shows no visits, too few or doubled visits,
 
 # Check a CrispStats install
 
-Find the cause before you change code. Say what you checked and what it showed. What the user says comes before these steps.
+Find the cause before you change anything. Say what you checked, propose the fix, and make it only after the user agrees. What the user says comes before these steps.
 
 1. Call `check_installation` for the site. Start with its `problems`; each one has a `fix`. It looks at the last 60 minutes unless you pass `minutes`.
 2. Match what the user sees:
@@ -22,7 +22,8 @@ Find the cause before you change code. Say what you checked and what it showed. 
 | An event is missing | Is it in `list_events`? Does the call run before the script has loaded, or on a path in `data-exclude`? Is its name over 120 characters? | Call it after the action has succeeded; for early calls, add the queue from the track-conversion-events skill |
 | Revenue without a source | `list_payments` shows "Unknown" as the source | Use the set-up-revenue-attribution skill |
 
-3. To see the reason for each event, add `data-debug` to the tag for a moment and read the browser console, for example "crispstats: pageview not sent (domain not allowed)". The reason "debug mode" means that nothing blocks it. Then remove `data-debug`: with it, nothing is counted.
+3. To see the reason for each event, add `data-debug` to the tag and read the browser console, for example "crispstats: pageview not sent (domain not allowed)". The reason "debug mode" means that nothing blocks it. The attribute stops all counting: ask before it goes live, and remove it after.
 4. The collector answers 202 to every event, also to one it drops. Trust `check_installation` and `get_realtime` instead.
-5. Some ad blockers stop scripts from another domain. The proxy from `get_install_guide` helps. Two tools that count in different ways still differ.
-6. Fix one cause, let the user deploy, then run `check_installation` again. If the cause is still unknown, say so and list what is ruled out.
+5. Some ad blockers stop scripts from another domain. The proxy from `get_install_guide` helps. Two tools never count exactly alike.
+6. To change the site's settings, call `update_site` without `confirm`, show the preview, and repeat it with `confirm: true` and an `idempotencyKey` only after a yes. If the connection may only read, ask the user to connect again and choose Read and write.
+7. Fix one cause, let the user deploy, then run `check_installation` again. If the cause is still unknown, list what is ruled out.
