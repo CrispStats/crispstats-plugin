@@ -1,66 +1,57 @@
 # Send a CrispStats event from a server
 
-Use this for actions no browser sees: a payment webhook, a renewal, a background job. It is one HTTP request; there is nothing to install.
+Use this for actions no browser sees: a payment webhook, a renewal, a background job. It is one HTTP request, written with what the project already uses for requests. No package is needed.
 
 ## Before you write code
 
-- The server needs a secret API key. The user creates it in CrispStats under API and MCP, API keys, with the permission "Goals and events: write", and stores it in the server's own secret settings. Never ask for the key, print it or write it into a file.
-- Use the site's public key, the `siteKey` in the answer of `get_install_guide`.
+- The server needs a secret API key. The user creates it in CrispStats under API and MCP, API keys, with the permission "Goals and events: write", and stores it in the server's own secret settings. Never ask for the key, print it or write it into a file. The code reads it by name from those settings, on the server only.
+- Call the crispstats tool that gives the setup guide, with framework `html` and host `other`. Its `siteKey` is the site's public key. The `src` in its script code starts with the collector's address: take the scheme and the host, without the path.
 - To join the event to a visit, read the visitor id in the browser when the user signs up or starts a checkout, send it to the server and store it with the record:
 
 ```js
-const visitorId = await window.crispstats?.id?.();
+const visitorId = await window.crispstats?.["id"]?.();
 ```
 
-It is undefined when the script is blocked, on localhost and with `data-debug`. The action must work without it.
+It is undefined when the script is blocked, on a local server and with `data-debug`. The action must work without it.
 
 ## The request
 
-```ts
-// Server only. Never import this in browser code.
-export async function sendCrispStatsEvent(event: {
-  name: string;
-  props?: Record<string, string | number | boolean | null>;
-  visitorId?: string;
-  userId?: string;
-}): Promise<void> {
-  try {
-    const response = await fetch("https://in.crispstats.com/e", {
-      method: "POST",
-      headers: {
-        authorization: `Bearer ${process.env.CRISPSTATS_API_KEY}`,
-        "content-type": "application/json",
-      },
-      body: JSON.stringify({
-        k: "THE_SITE_PUBLIC_KEY",
-        t: "event",
-        n: event.name,
-        u: "",
-        p: event.props,
-        vid: event.visitorId,
-        i: event.userId,
-      }),
-      signal: AbortSignal.timeout(5000),
-    });
-    if (response.status !== 202) console.warn("CrispStats rejected the event", response.status);
-  } catch {
-    // No answer within five seconds. The webhook or job goes on without it.
-    console.warn("CrispStats could not be reached");
-  }
+Send a POST request to the path `/e` at the collector's address, with two headers:
+
+- `authorization`: the word Bearer, a space, and the secret key.
+- `content-type`: `application/json`.
+
+The body is JSON:
+
+```json
+{
+  "k": "the site's public key",
+  "t": "event",
+  "n": "subscription renewed",
+  "u": "",
+  "p": { "plan": "pro" },
+  "vid": "the visitor id, if there is one",
+  "i": "the user's own id, if the project identifies users"
 }
 ```
 
 | Field | Meaning |
 | --- | --- |
 | `k` | The site's public key |
-| `t` | `event` |
+| `t` | Always `event` |
 | `n` | The event's name, up to 120 characters |
-| `u` | The related page address, or an empty string |
-| `p` | Flat properties |
-| `vid` | The visitor id from the browser. While that visit is still open, the event joins it and takes its source. Later it is stored for the same visitor, with the source Direct |
-| `i` | The user's own id, only if the project identifies users. Without `vid`, it groups the events of one user |
+| `u` | The related page address, or an empty string. Always send it |
+| `p` | Flat properties. Leave it out when there are none |
+| `vid` | The visitor id from the browser. While that visit is still open, the event joins it and takes its source. Later it is stored for the same visitor, with the source Direct. Leave it out when it is unknown |
+| `i` | The user's own id, only if the project identifies users. Without `vid`, it groups the events of one user. Leave it out otherwise |
 
-The function never throws, so a failed request cannot break the webhook or job that calls it. Send each action once: a webhook that is delivered twice must not send two events.
+Write it as one small function, for example `sendCrispStatsEvent`, that follows these rules:
+
+- It is in a file that only the server loads.
+- It gives up after five seconds.
+- It never throws. It catches every error and logs a short warning without the key, so a failed request cannot break the webhook or job that calls it.
+- It logs a warning with the status when the answer is not 202.
+- It is called once for each action: a webhook that is delivered twice must not send two events.
 
 ## The answer
 

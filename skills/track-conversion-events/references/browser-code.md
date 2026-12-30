@@ -1,13 +1,13 @@
 # Browser code for CrispStats events
 
-The script tag installs `window.crispstats`. Add the two files below only when the project needs them.
+The script tag adds the function `crispstats` to `window`. Add the two files below only when the project needs them.
 
 ## Types, for a TypeScript project
 
-Save this as `crispstats.d.ts` where the project's `tsconfig.json` includes it.
+Save this as `crispstats.d.ts` where the project's TypeScript settings include it.
 
 ```ts
-// Types for window.crispstats, the global the tracking script installs.
+// Types for window.crispstats, the global the tracking script adds.
 interface CrispStatsGlobal {
   /** A custom event: crispstats("signup", { plan: "pro" }). */
   (name: string, props?: Record<string, unknown> | null): void;
@@ -60,4 +60,4 @@ Where it goes. If the file exists already, for example for error tracking, add t
 | Nuxt | A client plugin, `plugins/crispstats.client.ts`, inside `defineNuxtPlugin` |
 | SvelteKit | `src/hooks.client.ts` |
 
-`crispstats.id()` is not in the queue, because it returns a value. Read it in a click handler, with `await window.crispstats?.id?.()`.
+The function `id` is not in the queue, because it returns a value. Read it in a click handler, with `await window.crispstats?.["id"]?.()`.

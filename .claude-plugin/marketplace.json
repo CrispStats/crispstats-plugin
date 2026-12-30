@@ -6,7 +6,7 @@
     {
       "name": "crispstats",
       "source": "./",
-      "description": "Install CrispStats web analytics, track conversions and revenue, and ask about your traffic."
+      "description": "Add CrispStats web analytics, track conversions and revenue, and ask about your traffic."
     }
   ]
 }
